@@ -19,21 +19,67 @@ The implementation translates text descriptions in Central Scene reports. Numeri
 
 ## Install from source
 
-Extract the ZIP into a new folder, open a terminal in that folder, then run:
+### 1. Set up your computer
+
+Use a Windows, Mac, or Linux computer on the same local network as your Homey Pro. Install [Node.js LTS](https://nodejs.org/en/download), then open **Command Prompt** on Windows or **Terminal** on Mac or Linux.
+
+Run each command separately and press Enter after each one. Copy only the command inside the box. If you see a `bash` label above a box, skip the label.
+
+```bash
+node --version
+```
+
+```bash
+npm --version
+```
+
+Both commands should display version numbers. If `homey --version` already displays a version number, skip the CLI installation. Otherwise, install the [Homey CLI](https://apps.developer.homey.app/the-basics/getting-started):
+
+```bash
+npm install --global --no-optional homey
+```
+
+Confirm the CLI is available:
+
+```bash
+homey --version
+```
+
+### 2. Open the app folder
+
+On GitHub, choose **Code → Download ZIP**, or use the community ZIP you already downloaded. Extract the archive. Open the folder that directly contains `app.json`, `package.json`, and `package-lock.json`.
+
+In your command window, type `cd` followed by a space, then enter the path to that folder in quotes and press Enter. On Mac, you can also drag the folder into Terminal after typing `cd `. Run `dir` on Windows or `ls` on Mac or Linux to confirm those three files are listed.
+
+### 3. Install dependencies and validate
 
 ```bash
 npm ci
-homey app validate
-homey app run
 ```
 
-If validation fails, stop and retain the error output. Do not treat syntax checks as Homey validation. For temporary testing, keep `homey app run` running. Stop it before installing persistently:
+Deprecation warnings can appear during a successful install. If the command ends with an `npm error`, resolve it before moving on. On Mac or Linux, if you see `EACCES` or `permission denied` under `~/.npm`, retry with a temporary cache:
+
+```bash
+npm ci --cache "$(mktemp -d)"
+```
+
+Once dependencies install successfully, run:
+
+```bash
+homey app validate
+```
+
+If validation fails, keep the command and the first error message for troubleshooting.
+
+### 4. Install on Homey Pro
 
 ```bash
 homey app install
 ```
 
-For a new device, add the MR40Z through Homey's device pairing interface and use the manufacturer's inclusion procedure. For an existing installation with the same app ID, do not delete or re-pair the working device just to update the source.
+If prompted, sign in with the account you use for Homey and select your Homey Pro. Wait for the install to finish before closing the command window.
+
+For a new device, add one MR40Z through Homey's device pairing interface and follow the manufacturer's inclusion procedure. Test one remote in a Flow before pairing the rest. If you're updating an existing installation with the same app ID, keep the existing paired device.
 
 ## Create a Flow
 
